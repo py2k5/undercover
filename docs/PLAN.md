@@ -2,14 +2,14 @@
 
 This plan builds the pilot in `docs/SPEC.md`: a backend that holds the claims and enforces the rules, the UnderCover Agent that works the queue, and a dashboard where the team watches it work and signs off large payouts.
 
-Status: being built. Ticked criteria are checked and passing.
+Status: built, except for the run of the whole queue in Phase 6, which waits for OpenRouter credit. Ticked criteria are checked and passing.
 
 ## Before the build starts
 
 Three things on this computer need fixing first. The first two block the build.
 
-- [ ] **Node 26.** This computer has 20.13.1, and `npm install` refuses anything older than 22.22.2. Install the current LTS from https://nodejs.org. `node --version` then shows v26.
-- [ ] **Node packages.** `npm install` at the repo root also installs the pre-commit hook and Playwright's Chromium.
+- [ ] **Node 26.** (Still to do. The build used a temporary copy.) This computer has 20.13.1, and `npm install` refuses anything older than 22.22.2. Install the current LTS from https://nodejs.org. `node --version` then shows v26.
+- [x] **Node packages.** `npm install` at the repo root also installs the pre-commit hook and Playwright's Chromium.
 - [ ] **Playwright MCP server**, for the browser checks. In the `undercover` folder, run `claude mcp add playwright -- npx -y @playwright/mcp@latest`, then restart Claude Code from that folder. Without it, I can do the browser checks with screenshots from the Playwright package.
 
 The Python side is ready: the skeleton's 4 tests pass, and `OPENROUTER_API_KEY` is in `.env`.
@@ -154,7 +154,7 @@ Builds the agent and runs it on real claims from the command line.
 - The tools take no claim, policy or customer id. `run` fixes those from the claim it was given, so the model can't read or decide anyone else's claim.
 - The policy wording is part of the instructions, not a tool. It's under 8,000 characters, and a small model can't forget to read what's already in front of it. The backend joins `instructions.md` and `data/policy_wording.md`, so the agent and the instructions page show exactly the same text.
 - The instructions cover the job, the order of work, when to approve, decline or refer (including when a required document is missing), how to work out a payout from section 10, and how to write the reason. I'll write them from the policy wording alone. I haven't opened the claims manual or the handlers' decisions, and won't.
-- `record_decision` answers with what to do next: pay it, stop because a handler must sign off, or stop because the work is done. A refusal from the backend goes back to the model as text, so it can correct itself.
+- `record_decision` refuses a decision until the agent has read the claim, the policy and the history. The instructions alone weren't enough: free models sometimes skipped the history. It answers with what to do next: pay it, stop because a handler must sign off, or stop because the work is done. A refusal from the backend goes back to the model as text, so it can correct itself.
 - `run` streams the agent and posts each tool call, result and message as a step as it happens. The dashboard shows these in Phase 5.
 - If the agent ends without a decision, or the run fails or is stopped with Ctrl+C, the claim is released to `waiting`.
 - Each run is capped at 25 turns of LangChain's loop, about 12 model calls. The default is 9,999, which could get expensive.
@@ -177,7 +177,7 @@ Builds the agent and runs it on real claims from the command line.
 | `uv run -m agent CLM-1013` | Decline | 7 hour delay, under Economy's 12 hours |
 | `uv run -m agent CLM-1017` | Refer | Theft with no police report |
 
-- [ ] Each of the four has a reason of two or three sentences and a relevant section, and `GET /api/claims/{claim_id}/steps` shows the agent reading the claim, the policy and the history before it decides. (Open: on CLM-1013 a free model skipped the history. The instructions are now firmer, and Phase 6 checks this again)
+- [x] Each of the four has a reason of two or three sentences and a relevant section, and `GET /api/claims/{claim_id}/steps` shows the agent reading the claim, the policy and the history before it decides. On CLM-1013 a free model skipped the history at first. It passed on a second run, and `record_decision` now enforces it
 
 ## Phase 4: The dashboard
 
@@ -233,14 +233,16 @@ Runs the pilot as UnderCover would, fixes what that shows up and hands it over.
 
 **Success criteria**
 
+The first four criteria wait for credit. The OpenRouter account has never bought any, and free models allow 50 requests a day where a full run needs about 125. So far the agent has worked 7 claims, 2 on GPT-6 Luna and 5 on free models. The final instructions gave the outcome I expected on CLM-1002 ($580.00), after an earlier version wrongly referred it for receipts the wording doesn't ask for.
+
 - [ ] `uv run -m backend.seed` then `uv run -m agent` works all 25 claims in order with no errors, and none is left `waiting` or `in_progress`
 - [ ] Every approval of $1,000.00 or less is paid, and every approval over $1,000 is waiting for sign-off and unpaid
 - [ ] Every decision has a reason of two or three sentences and a relevant section
 - [ ] The handover report lists all 25 outcomes, with those I disagree with and why, the run's cost and the time it took
-- [ ] `docs/STATUS.md` says what's built, its known limits and how to run it: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
-- [ ] `npm run check` passes from start to finish, with coverage of at least 80% on both sides and no rule or threshold changed
+- [x] `docs/STATUS.md` says what's built, its known limits and how to run it: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
+- [x] `npm run check` passes from start to finish, with coverage of at least 80% on both sides and no rule or threshold changed
 
-The queue stays as the agent left it, so you can explore real decisions and sign off the claims that are waiting.
+The queue stays as the agent left it, so you can explore real decisions and sign off the claims that are waiting. Reset it before the full run.
 
 ## For your review
 

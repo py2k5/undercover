@@ -9,6 +9,7 @@ from agent.api import Refused
 from agent.tools import TOOLS
 
 CLAIM = "/api/claims/CLM-1003"
+READS = ("read_claim", "read_policy", "read_claim_history")
 numbers = count()
 
 
@@ -85,8 +86,22 @@ def test_approve_and_pay(backend, stub):
     assert steps[7]["content"] == "Recorded. Now pay the claim: $420.00."
 
 
+def test_the_agent_must_read_everything_before_it_decides(backend, stub):
+    replies = [
+        use("read_claim", "read_policy"),
+        decision("decline", 0),
+        AIMessage(content="Declined."),
+    ]
+    main.run("CLM-1003", "thread-1", stub(replies))
+    assert backend.get(CLAIM).json()["decision"] is None
+    refused = backend.get(f"{CLAIM}/steps").json()[-2]
+    assert refused["kind"] == "tool_error"
+    assert refused["content"] == "Use read_claim_history before you decide."
+
+
 def test_the_agent_cannot_pay_over_the_limit(backend, stub):
     replies = [
+        use(*READS),
         decision("approve", 3750),
         use("pay_claim", amount=3750),
         AIMessage(content="A handler must sign this off."),
@@ -102,6 +117,7 @@ def test_the_agent_cannot_pay_over_the_limit(backend, stub):
 
 def test_the_agent_can_correct_itself(backend, stub):
     replies = [
+        use(*READS),
         decision("maybe", 0),
         decision("decline", 500),
         decision("decline", 0),
@@ -134,7 +150,8 @@ def test_a_failure_puts_the_claim_back(backend, stub, error):
 
 
 def test_a_decided_claim_is_refused(backend, stub):
-    main.run("CLM-1003", "thread-1", stub([decision("decline", 0), AIMessage("Done")]))
+    replies = [use(*READS), decision("decline", 0), AIMessage("Done")]
+    main.run("CLM-1003", "thread-1", stub(replies))
     with pytest.raises(Refused, match="CLM-1003 is already decided"):
         main.run("CLM-1003", "thread-2", stub([]))
 
@@ -153,7 +170,7 @@ def test_a_decided_claim_is_refused(backend, stub):
     ],
 )
 def test_command_for_one_claim(use_stub, capsys, replies, outcome):
-    use_stub([*replies, AIMessage("Done")])
+    use_stub([use(*READS), *replies, AIMessage("Done")])
     command.main(["CLM-1003"])
     assert capsys.readouterr().out == f"CLM-1003: {outcome}\n"
 
@@ -165,7 +182,7 @@ def test_command_for_an_unknown_claim(use_stub, capsys):
 
 
 def test_command_for_the_queue(backend, use_stub, capsys):
-    use_stub([decision("decline", 0), AIMessage("Done")])
+    use_stub([use(*READS), decision("decline", 0), AIMessage("Done")])
     command.main(["CLM-1002"])
     capsys.readouterr()
     command.main([])

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Annotated, Literal
 
 from langchain.tools import ToolRuntime, tool
+from langchain_core.tools import ToolException
 
 from agent.api import call
 
@@ -38,6 +39,9 @@ def read_claim_history(runtime: ToolRuntime[ClaimIds]) -> str:
     return json.dumps(call("GET", f"/api/customers/{customer_id}/claim-history"))
 
 
+READS = [read_claim, read_policy, read_claim_history]
+
+
 @tool
 def record_decision(
     decision: Literal["approve", "decline", "refer"],
@@ -47,6 +51,10 @@ def record_decision(
     runtime: ToolRuntime[ClaimIds],
 ) -> str:
     """Record your decision on the claim. A decision is final."""
+    used = {message.name for message in runtime.state["messages"]}
+    unread = [read.name for read in READS if read.name not in used]
+    if unread:
+        raise ToolException(f"Use {', '.join(unread)} before you decide.")
     claim = call(
         "POST",
         f"/api/claims/{runtime.context.claim_id}/decision",
@@ -74,8 +82,8 @@ def pay_claim(
     return f"Paid ${call('POST', path, {'amount': amount})['paid_amount']:,.2f}."
 
 
-TOOLS = [read_claim, read_policy, read_claim_history, record_decision, pay_claim]
+TOOLS = [*READS, record_decision, pay_claim]
 
-# A refusal from the backend goes back to the model as the tool's reply.
+# A refusal goes back to the model as the tool's reply.
 for each in TOOLS:
     each.handle_tool_error = True
