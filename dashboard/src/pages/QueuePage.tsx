@@ -57,7 +57,7 @@ function Row({ claim }: Readonly<{ claim: ClaimSummary }>) {
 }
 
 export function QueuePage() {
-  const { data: claims, error } = useApi(getClaims);
+  const { data: claims, error } = useApi(getClaims, "", 2000);
   return (
     <>
       <title>Claims queue | UnderCover</title>

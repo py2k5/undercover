@@ -45,6 +45,7 @@ h2,
 h3,
 p,
 ul,
+ol,
 dl,
 dd {
   margin: 0;
@@ -370,6 +371,101 @@ th.amount {
 .limits dd {
   font-family: var(--mono);
   font-size: 0.92em;
+}
+
+.sign-off {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+.sign-off p {
+  flex-basis: 100%;
+}
+
+.sign-off label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+select,
+button {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  font: inherit;
+}
+
+select {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: var(--panel);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.activity {
+  gap: 0.25rem;
+}
+
+.activity summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+.activity summary::before {
+  color: var(--muted);
+  content: "+";
+  font-family: var(--mono);
+}
+
+.activity [open] summary::before {
+  content: "-";
+}
+
+.activity .tool_call {
+  color: var(--muted);
+}
+
+.activity .tool_error {
+  padding-inline: 0.6rem;
+  border-radius: 999px;
+  background: var(--raspberry);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.activity time {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.activity pre {
+  max-height: 20rem;
+  margin: 0.25rem 0 0.5rem;
+  overflow: auto;
+  font: 0.8rem/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* The policy wording and the agent's instructions */

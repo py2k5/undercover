@@ -208,18 +208,18 @@ Makes the dashboard live, and gives handlers the one action they have.
 
 **Approach**
 
-- The queue refreshes every 2 seconds, and an open claim every second until it's decided. Polling is a few lines, and at this size nobody would notice the difference from a streaming connection.
+- The queue refreshes every 2 seconds, and an open claim every second. An open claim keeps refreshing after the decision, because the payment and the agent's last steps come after it. Polling is a few lines, and at this size nobody would notice the difference from a streaming connection.
 - The claim page gains an activity panel that lists each step with its time in plain words, such as "Read the policy" or "Payment blocked". The detail opens on a click.
 - A claim waiting for sign-off shows a panel with the payout, a list of handlers with none chosen, and a button such as "Sign off and pay $3,750.00". The button works once a handler is chosen.
 
 **Success criteria**
 
-- [ ] `npm run check:ts` passes, with vitest tests for refreshing, the activity panel and the sign-off panel
-- [ ] A Playwright test opens a claim, then starts it, adds steps and decides it through the API, and sees each change appear without a reload
-- [ ] A Playwright test signs off a claim over $1,000 as Dana Whitfield and sees it decided and paid, with Dana's name on the sign-off
-- [ ] A Playwright test finds no sign-off panel on a claim under the limit
-- [ ] In the browser, with `uv run -m agent CLM-1005` running, the queue shows the claim in progress and the claim page fills in step by step
-- [ ] In the browser, signing off CLM-1003 pays $3,750.00, and refreshing the page still shows it
+- [x] `npm run check:ts` passes, with vitest tests for refreshing, the activity panel and the sign-off panel
+- [x] A Playwright test opens a claim, then starts it, adds steps and decides it through the API, and sees each change appear without a reload
+- [x] A Playwright test signs off a claim over $1,000 as Dana Whitfield and sees it decided and paid, with Dana's name on the sign-off
+- [x] A Playwright test finds no sign-off panel on a claim under the limit
+- [x] In the browser, with `uv run -m agent CLM-1005` running, the queue shows the claim in progress and the claim page fills in step by step
+- [x] In the browser, signing off CLM-1003 pays $3,750.00, and refreshing the page still shows it
 
 ## Phase 6: The whole queue, and handover
 

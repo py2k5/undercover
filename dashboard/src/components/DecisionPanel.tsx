@@ -8,6 +8,7 @@ import {
 import { useApi } from "../useApi";
 import { Wording } from "./Wording";
 import { Panel } from "./Panel";
+import { SignOff } from "./SignOff";
 
 function Section({ number }: Readonly<{ number: number }>) {
   const { data } = useApi(getPolicySections);
@@ -56,6 +57,9 @@ export function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
       </p>
       <Payment claim={claim} />
       <p className="reason">{claim.reason}</p>
+      {claim.status === "awaiting_sign_off" && claim.payout !== null && (
+        <SignOff claimId={claim.claim_id} payout={claim.payout} />
+      )}
       {claim.policy_section !== null && (
         <Section number={claim.policy_section} />
       )}

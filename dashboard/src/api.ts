@@ -79,8 +79,22 @@ export interface PolicySection {
   text: string;
 }
 
-async function request(path: string): Promise<unknown> {
-  const response = await fetch(`/api${path}`).catch(() => undefined);
+export interface Handler {
+  handler_id: string;
+  name: string;
+}
+
+export interface Step {
+  step_id: number;
+  thread_id: string;
+  kind: "tool_call" | "tool_result" | "tool_error" | "message";
+  name: string;
+  content: string;
+  created_at: string;
+}
+
+async function request(path: string, options?: RequestInit): Promise<unknown> {
+  const response = await fetch(`/api${path}`, options).catch(() => undefined);
   if (!response || response.status >= 500) {
     throw new Error(
       "Can't reach the claims system. Check that the backend is running.",
@@ -107,3 +121,15 @@ export const getPolicySections = () =>
 
 export const getInstructions = () =>
   request("/agent/instructions") as Promise<{ text: string }>;
+
+export const getHandlers = () => request("/handlers") as Promise<Handler[]>;
+
+export const getSteps = (id: string) =>
+  request(`/claims/${id}/steps`) as Promise<Step[]>;
+
+export const signOff = (claimId: string, handlerId: string) =>
+  request(`/claims/${claimId}/sign-off`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handler_id: handlerId }),
+  });

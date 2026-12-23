@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
-import { getClaim } from "../api";
+import { type Claim, getClaim } from "../api";
+import { ActivityPanel } from "../components/ActivityPanel";
 import { CustomerPanel } from "../components/CustomerPanel";
 import { DecisionPanel } from "../components/DecisionPanel";
 import { PolicyPanel } from "../components/PolicyPanel";
@@ -8,10 +9,7 @@ import { SubmissionPanels } from "../components/SubmissionPanels";
 import { formatDate, formatName } from "../format";
 import { useApi } from "../useApi";
 
-function ClaimDetails({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, error } = useApi(getClaim, claimId);
-  if (error) return <p role="alert">{error}</p>;
-  if (!claim) return null;
+function ClaimDetails({ claim }: Readonly<{ claim: Claim }>) {
   return (
     <>
       <header className="title">
@@ -29,6 +27,7 @@ function ClaimDetails({ claimId }: Readonly<{ claimId: string }>) {
           <SubmissionPanels claim={claim} />
         </div>
         <div>
+          <ActivityPanel claimId={claim.claim_id} />
           <PolicyPanel policyId={claim.policy_id} />
           <CustomerPanel customerId={claim.customer_id} />
         </div>
@@ -39,11 +38,13 @@ function ClaimDetails({ claimId }: Readonly<{ claimId: string }>) {
 
 export function ClaimPage() {
   const { claimId = "" } = useParams();
+  const { data: claim, error } = useApi(getClaim, claimId, 1000);
   return (
     <>
       <title>{`${claimId} | UnderCover`}</title>
       <Link to="/">Claims queue</Link>
-      <ClaimDetails key={claimId} claimId={claimId} />
+      {error && <p role="alert">{error}</p>}
+      {claim && <ClaimDetails key={claimId} claim={claim} />}
     </>
   );
 }

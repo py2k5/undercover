@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { Claim, Customer, Policy, PolicySection } from "./api";
+import type { Claim, Customer, Policy, PolicySection, Step } from "./api";
 
 export const claim: Claim = {
   claim_id: "CLM-1003",
@@ -106,11 +106,31 @@ const instructions = {
   text: "# The Agent\n\nDecide the claim.\n\n| Plan | Limit |\n|---|---|\n| First | $500 |",
 };
 
+const handlers = [
+  { handler_id: "HND-01", name: "Dana Whitfield" },
+  { handler_id: "HND-02", name: "Marcus Oyelaran" },
+];
+
+/** Makes the agent's steps from their kinds, names and contents. */
+export const makeSteps = (
+  ...steps: [kind: Step["kind"], name: string, content: string][]
+): Step[] =>
+  steps.map(([kind, name, content], index) => ({
+    step_id: index + 1,
+    thread_id: "thread-1",
+    kind,
+    name,
+    content,
+    created_at: "2026-12-23T10:00:00+00:00",
+  }));
+
 /** Answers the dashboard's requests, with any of the replies changed. */
 export function stubBackend(changes: Record<string, unknown> = {}) {
   const replies: Record<string, unknown> = {
     "/api/claims": [claim],
     "/api/claims/CLM-1003": claim,
+    "/api/claims/CLM-1003/steps": [],
+    "/api/handlers": handlers,
     "/api/policies/POL-2003": policy,
     "/api/customers/CUS-3003": customer,
     "/api/policy-wording": sections,

@@ -13,6 +13,8 @@ const moment = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+const clock = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
+
 export const STATUS_LABELS: Record<Status, string> = {
   waiting: "Waiting",
   in_progress: "In progress",
@@ -33,6 +35,9 @@ export const formatDate = (date: string) => day.format(new Date(date));
 
 /** Formats a point in time in the reader's own time zone. */
 export const formatTime = (time: string) => moment.format(new Date(time));
+
+/** Formats the time of day, to the second. */
+export const formatClock = (time: string) => clock.format(new Date(time));
 
 /** Turns a name such as trip_delay into Trip delay. */
 export function formatName(name: string) {
