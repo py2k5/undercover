@@ -133,15 +133,15 @@ Adds the operations that change a claim, and the rule that matters most: no paym
 
 **Success criteria**
 
-- [ ] `uv run pytest backend` passes, with a test for every arrow in the diagram above and for each move it doesn't allow
-- [ ] An approval for $420.00 is `decided`, and paying $420.00 succeeds
-- [ ] An approval for $3,750.00 is `awaiting_sign_off`, paying $3,750.00 returns 403, and the claim shows no payment afterwards
-- [ ] After that refusal, paying $1,000.00 on the same claim is also refused, so the limit can't be avoided with a smaller amount
-- [ ] Signing off as HND-01 pays $3,750.00, records Dana Whitfield and the time, and makes the claim `decided`
-- [ ] A payout of $1,000.00 pays without a sign-off, and $1,000.01 needs one
-- [ ] These are refused: a second payment, a second decision, a payment on a declined or referred claim, a sign-off by an unknown handler, and a sign-off on a claim that isn't waiting for one
-- [ ] Releasing a claim in progress returns it to `waiting`, and releasing a decided claim changes nothing
-- [ ] Steps come back in the order they were added
+- [x] `uv run pytest backend` passes, with a test for every arrow in the diagram above and for each move it doesn't allow
+- [x] An approval for $420.00 is `decided`, and paying $420.00 succeeds
+- [x] An approval for $3,750.00 is `awaiting_sign_off`, paying $3,750.00 returns 403, and the claim shows no payment afterwards
+- [x] After that refusal, paying $1,000.00 on the same claim is also refused, so the limit can't be avoided with a smaller amount
+- [x] Signing off as HND-01 pays $3,750.00, records Dana Whitfield and the time, and makes the claim `decided`
+- [x] A payout of $1,000.00 pays without a sign-off, and $1,000.01 needs one
+- [x] These are refused: a second payment, a second decision, a payment on a declined or referred claim, a sign-off by an unknown handler, and a sign-off on a claim that isn't waiting for one
+- [x] Releasing a claim in progress returns it to `waiting`, and releasing a decided claim changes nothing
+- [x] Steps come back in the order they were added
 
 ## Phase 3: The UnderCover Agent
 

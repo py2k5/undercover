@@ -1,12 +1,14 @@
 """The shapes of the backend's requests and responses."""
 
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Status = Literal["waiting", "in_progress", "awaiting_sign_off", "decided"]
 Decision = Literal["approve", "decline", "refer"]
+StepKind = Literal["tool_call", "tool_result", "tool_error", "message"]
+Amount = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 
 
 class Item(BaseModel):
@@ -160,3 +162,40 @@ class PolicySection(BaseModel):
     number: int
     title: str
     text: str
+
+
+class NewDecision(BaseModel):
+    """The agent's decision on a claim."""
+
+    decision: Decision
+    payout: Amount
+    reason: Annotated[str, Field(min_length=1)]
+    policy_section: int
+
+
+class NewPayment(BaseModel):
+    """A payment to make on a claim."""
+
+    amount: Amount
+
+
+class NewSignOff(BaseModel):
+    """The handler who signs off a claim."""
+
+    handler_id: str
+
+
+class NewStep(BaseModel):
+    """One thing the agent did on a claim."""
+
+    thread_id: str
+    kind: StepKind
+    name: str
+    content: str
+
+
+class Step(NewStep):
+    """A step, once it's recorded."""
+
+    step_id: int
+    created_at: str

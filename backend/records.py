@@ -43,11 +43,11 @@ def get_claim(connection: sqlite3.Connection, claim_id: str) -> Claim:
 
 def get_record(
     connection: sqlite3.Connection,
-    kind: Literal["policy", "customer"],
+    kind: Literal["policy", "customer", "handler"],
     record_id: str,
 ) -> dict[str, Any]:
-    """Return a policy or a customer as it was loaded."""
-    table = {"policy": "policies", "customer": "customers"}[kind]
+    """Return a policy, a customer or a handler as it was loaded."""
+    table = {"policy": "policies", "customer": "customers", "handler": "handlers"}[kind]
     row = connection.execute(
         f"SELECT record FROM {table} WHERE {kind}_id = ?",  # noqa: S608
         [record_id],
