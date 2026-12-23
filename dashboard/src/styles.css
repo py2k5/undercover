@@ -1,0 +1,471 @@
+:root {
+  color-scheme: light dark;
+  --midnight: #073b4c;
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: #073b4c;
+  --muted: #47656f;
+  --heading: #04735a;
+  --link: #0b6685;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #04232e;
+    --panel: #000000;
+    --ink: #cdd8db;
+    --muted: #93a9b0;
+    --heading: #5fe6c3;
+    --link: #6cc9e6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    1rem/1.55 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  color: var(--heading);
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cerulean);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+code,
+.number,
+.figure,
+.amount {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  display: block;
+  font-size: 0.875rem;
+}
+
+/* The page */
+
+.masthead,
+main {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand em {
+  margin-left: 0.25rem;
+  color: var(--heading);
+  font:
+    italic 400 1.35rem "Instrument Serif",
+    serif;
+  letter-spacing: 0;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--panel);
+}
+
+nav a.active {
+  background: var(--sea-green);
+  color: var(--midnight);
+}
+
+main {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 1rem 4rem;
+}
+
+main > * {
+  min-width: 0;
+}
+
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.inset {
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.7rem;
+  background: var(--page);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: 1.25rem;
+}
+
+.columns > div {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.title {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.plain {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+[role="alert"] {
+  padding: 1rem 1.25rem;
+  border-radius: 0.7rem;
+  background: var(--raspberry);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* A claim's status */
+
+.waiting {
+  background: var(--marigold);
+  color: var(--midnight);
+}
+
+.in_progress {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.awaiting_sign_off {
+  background: var(--coral);
+  color: var(--midnight);
+}
+
+.decided {
+  background: var(--sea-green);
+  color: var(--midnight);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  padding: 0.9rem 1.25rem 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.counts .figure {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+th.amount {
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.queue tbody tr {
+  position: relative;
+}
+
+.queue tbody tr:hover {
+  background: var(--page);
+}
+
+.queue td:first-child {
+  border-radius: 0.6rem 0 0 0.6rem;
+  white-space: nowrap;
+}
+
+.queue td:last-child {
+  border-radius: 0 0.6rem 0.6rem 0;
+  white-space: nowrap;
+}
+
+.queue a {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+/* The link covers its whole row. */
+.queue a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.items {
+  margin-inline: -0.75rem;
+  width: calc(100% + 1.5rem);
+}
+
+.items tfoot {
+  font-weight: 700;
+}
+
+/* A claim */
+
+.outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.reason {
+  max-width: 65ch;
+  font-size: 1.08rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.limits dd {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* The policy wording and the agent's instructions */
+
+.instructions {
+  max-width: 52rem;
+}
+
+.wording {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 75ch;
+}
+
+.wording > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.wording h2,
+.wording h3 {
+  margin-top: 1.25rem;
+}
+
+.wording > :first-child {
+  margin-top: 0;
+}
+
+.wording ul,
+.wording ol {
+  padding-left: 1.4rem;
+}
+
+.wording th,
+.wording td {
+  padding: 0.35rem 0.9rem 0.35rem 0;
+}
+
+@media (max-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .panel {
+    padding: 1.1rem;
+  }
+
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Each claim in the queue becomes a card. */
+  .queue thead {
+    display: none;
+  }
+
+  .queue tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .queue tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.7rem;
+    background: var(--page);
+  }
+
+  .queue td {
+    padding: 0;
+  }
+
+  .queue td:nth-child(3) {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .queue td:nth-child(5) {
+    justify-self: end;
+    order: -1;
+  }
+
+  .queue td:first-child {
+    order: -2;
+  }
+
+  .queue td:last-child {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .queue td:empty {
+    display: none;
+  }
+}

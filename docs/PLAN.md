@@ -194,13 +194,13 @@ Builds the three pages the team needs, in UnderCover's brand.
 
 **Success criteria**
 
-- [ ] `npm run check:ts` passes, with vitest tests for each page, including a claim with no decision yet and a backend that can't be reached
-- [ ] Playwright tests open the queue, follow CLM-1001 to its page, find its story, items, documents, policy and history, and find no field or button on the instructions page
-- [ ] In the browser, the queue shows 25 claims, and the four from Phase 3 show the outcomes the agent gave them
-- [ ] In the browser, CLM-1003 shows the agent's reason, $3,750.00 and the text of section 7
-- [ ] The instructions page matches `GET /api/agent/instructions`
-- [ ] Refreshing `/claims/CLM-1003` stays on that claim
-- [ ] Screenshots of all three pages in light and dark, at 1280 and 400 pixels wide, match `docs/BRAND.md`, with no sideways scrolling of the page and no console errors
+- [x] `npm run check:ts` passes, with vitest tests for each page, including a claim with no decision yet and a backend that can't be reached
+- [x] Playwright tests open the queue, follow CLM-1001 to its page, find its story, items, documents, policy and history, and find no field or button on the instructions page
+- [x] In the browser, the queue shows 25 claims, and the four from Phase 3 show the outcomes the agent gave them
+- [x] In the browser, CLM-1003 shows the agent's reason, $3,750.00 and the text of section 7
+- [x] The instructions page matches `GET /api/agent/instructions`
+- [x] Refreshing `/claims/CLM-1003` stays on that claim
+- [x] Screenshots of all three pages in light and dark, at 1280 and 400 pixels wide, match `docs/BRAND.md`, with no sideways scrolling of the page and no console errors
 
 ## Phase 5: Live activity and sign-off
 

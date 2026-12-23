@@ -1,13 +1,13 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
 
 ## What's built
 
 - `backend/`: UnderCover's records in SQLite, and an API to read them and to start, decide, pay and sign off a claim. `backend/claims.py` has the rules, including the block on any payout over $1,000 until a handler signs it off. The API's own documentation is at http://localhost:8000/docs
 - `agent/`: the UnderCover Agent, with five tools for the one claim it's working on. The entry point is `run(claim_id, thread_id)` in `agent/main.py`. Its instructions are in `backend/instructions.md`, and the backend adds the policy wording to them
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page, on its own ports and database
+- `dashboard/`: the queue, a page for each claim with its decision and the policy section behind it, and the agent's instructions
+- `e2e/`: browser tests of the dashboard, on their own ports and database
 
 ## Commands
 
