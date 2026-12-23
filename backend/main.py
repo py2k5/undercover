@@ -14,6 +14,7 @@ from backend.models import (
     ClaimSummary,
     Customer,
     Handler,
+    Instructions,
     NewDecision,
     NewPayment,
     NewSignOff,
@@ -23,7 +24,7 @@ from backend.models import (
     Step,
 )
 from backend.seed import seed
-from backend.wording import policy_sections
+from backend.wording import agent_instructions, policy_sections
 
 
 @asynccontextmanager
@@ -92,6 +93,12 @@ def list_handlers(connection: Connection) -> list[Handler]:
 def list_policy_sections() -> list[PolicySection]:
     """List the numbered sections of the policy wording."""
     return policy_sections()
+
+
+@app.get("/api/agent/instructions", operation_id="get_instructions")
+def get_instructions() -> Instructions:
+    """Get the agent's instructions, with the policy wording it works from."""
+    return Instructions(text=agent_instructions())
 
 
 @app.post("/api/claims/{claim_id}/start", operation_id="start_claim")

@@ -84,6 +84,7 @@ An unknown id returns 404. An operation that doesn't fit where the claim stands 
 | `backend/wording.py` | Splits the policy wording into its numbered sections |
 | `backend/main.py` | The routes |
 | `backend/instructions.md` | The agent's instructions |
+| `agent/api.py` | The agent's calls to the backend |
 | `agent/tools.py` | The agent's five tools |
 | `agent/main.py` | The model, and `run(claim_id, thread_id)` |
 | `agent/__main__.py` | The command line |
@@ -161,13 +162,13 @@ Builds the agent and runs it on real claims from the command line.
 
 **Success criteria**
 
-- [ ] `uv run pytest agent` passes with a stub model, with no network and no key
-- [ ] A stub that approves $3,750.00 and then tries to pay it gets the refusal back, and the claim stays `awaiting_sign_off` and unpaid
-- [ ] A stub that never decides leaves the claim `waiting`, and so does one that loops until the cap and one that raises an error
-- [ ] A test confirms that no tool exposes an id for the model to fill in
-- [ ] `git grep -n -e evals -e claims_manual -- backend agent dashboard/src` finds nothing
-- [ ] `uv run -m agent CLM-9999` and a decided claim both exit with a one-line message
-- [ ] Four live runs on GPT-6 Luna, one for each way a claim can end, give the outcomes below. These are my own readings of the wording
+- [x] `uv run pytest agent` passes with a stub model, with no network and no key
+- [x] A stub that approves $3,750.00 and then tries to pay it gets the refusal back, and the claim stays `awaiting_sign_off` and unpaid
+- [x] A stub that never decides leaves the claim `waiting`, and so does one that loops until the cap and one that raises an error
+- [x] A test confirms that no tool exposes an id for the model to fill in
+- [x] `git grep -n -e evals -e claims_manual -- backend agent dashboard/src` finds nothing
+- [x] `uv run -m agent CLM-9999` and a decided claim both exit with a one-line message
+- [x] Four live runs on GPT-6 Luna, one for each way a claim can end, give the outcomes below. These are my own readings of the wording. GPT-6 Luna decided CLM-1001 and CLM-1003. The OpenRouter account then ran out of credit, so free models decided CLM-1013 and CLM-1017
 
 | Command | Expected | Why |
 |---|---|---|
@@ -176,7 +177,7 @@ Builds the agent and runs it on real claims from the command line.
 | `uv run -m agent CLM-1013` | Decline | 7 hour delay, under Economy's 12 hours |
 | `uv run -m agent CLM-1017` | Refer | Theft with no police report |
 
-- [ ] Each of the four has a reason of two or three sentences and a relevant section, and `GET /api/claims/{claim_id}/steps` shows the agent reading the claim, the policy and the history before it decides
+- [ ] Each of the four has a reason of two or three sentences and a relevant section, and `GET /api/claims/{claim_id}/steps` shows the agent reading the claim, the policy and the history before it decides. (Open: on CLM-1013 a free model skipped the history. The instructions are now firmer, and Phase 6 checks this again)
 
 ## Phase 4: The dashboard
 

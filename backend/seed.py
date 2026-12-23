@@ -38,11 +38,9 @@ TABLES = {
 def seed() -> dict[str, int]:
     """Reset the database to the records in data/ and count what was loaded."""
     claims = read_data("claims.json")
-    records = {
-        "policies": ("policy_id", read_data("policies.json")),
-        "customers": ("customer_id", read_data("customers.json")),
-        "handlers": ("handler_id", read_data("handlers.json")),
-    }
+    policies = read_data("policies.json")
+    customers = read_data("customers.json")
+    handlers = read_data("handlers.json")
     connection = connect()
     with connection:
         connection.execute("BEGIN IMMEDIATE")
@@ -56,15 +54,24 @@ def seed() -> dict[str, int]:
                 for position, claim in enumerate(claims)
             ],
         )
-        for table, (key, rows) in records.items():
-            connection.executemany(
-                f"INSERT INTO {table} VALUES (?, ?)",  # noqa: S608
-                [(row[key], json.dumps(row)) for row in rows],
-            )
+        connection.executemany(
+            "INSERT INTO policies VALUES (?, ?)",
+            [(policy["policy_id"], json.dumps(policy)) for policy in policies],
+        )
+        connection.executemany(
+            "INSERT INTO customers VALUES (?, ?)",
+            [(customer["customer_id"], json.dumps(customer)) for customer in customers],
+        )
+        connection.executemany(
+            "INSERT INTO handlers VALUES (?, ?)",
+            [(handler["handler_id"], json.dumps(handler)) for handler in handlers],
+        )
     connection.close()
     return {
         "claims": len(claims),
-        **{table: len(rows) for table, (_, rows) in records.items()},
+        "policies": len(policies),
+        "customers": len(customers),
+        "handlers": len(handlers),
     }
 
 

@@ -18,6 +18,13 @@ CLAIMS = """
 """
 
 
+RECORDS = {
+    "policy": "SELECT record FROM policies WHERE policy_id = ?",
+    "customer": "SELECT record FROM customers WHERE customer_id = ?",
+    "handler": "SELECT record FROM handlers WHERE handler_id = ?",
+}
+
+
 def claim_fields(row: sqlite3.Row) -> dict[str, Any]:
     """Join what the customer sent with where the claim stands."""
     return {
@@ -47,11 +54,7 @@ def get_record(
     record_id: str,
 ) -> dict[str, Any]:
     """Return a policy, a customer or a handler as it was loaded."""
-    table = {"policy": "policies", "customer": "customers", "handler": "handlers"}[kind]
-    row = connection.execute(
-        f"SELECT record FROM {table} WHERE {kind}_id = ?",  # noqa: S608
-        [record_id],
-    ).fetchone()
+    row = connection.execute(RECORDS[kind], [record_id]).fetchone()
     if row is None:
         raise HTTPException(404, f"There is no {kind} {record_id}.")
     return json.loads(row["record"])

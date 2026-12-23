@@ -199,3 +199,9 @@ class Step(NewStep):
 
     step_id: int
     created_at: str
+
+
+class Instructions(BaseModel):
+    """The agent's instructions, exactly as it receives them."""
+
+    text: str

@@ -1,8 +1,8 @@
-"""The policy wording."""
+"""The policy wording, and the agent's instructions that include it."""
 
 import re
 
-from backend.db import DATA
+from backend.db import DATA, ROOT
 from backend.models import PolicySection
 
 
@@ -20,3 +20,9 @@ def policy_sections() -> list[PolicySection]:
             parts[1::3], parts[2::3], parts[3::3], strict=True
         )
     ]
+
+
+def agent_instructions() -> str:
+    """Join the agent's instructions and the policy wording."""
+    path = ROOT / "backend" / "instructions.md"
+    return f"{path.read_text(encoding='utf-8')}\n{policy_wording()}"

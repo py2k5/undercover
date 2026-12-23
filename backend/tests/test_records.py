@@ -89,6 +89,12 @@ def test_list_policy_sections(client):
     assert sections[2]["text"].startswith("We pay when your carrier delays you")
 
 
+def test_instructions_include_the_policy_wording(client):
+    text = client.get("/api/agent/instructions").json()["text"]
+    assert text.startswith("# The UnderCover Agent")
+    assert "## 10. How we work out your payment" in text
+
+
 @pytest.mark.parametrize(
     ("path", "detail"),
     [
